@@ -35,6 +35,9 @@ class EmptyCluster(ClusterSpec):
 
     test/cluster's other ClusterSpecs derive from it for its steps around each test.
     """
+    # The tests stop and crash servers on purpose.
+    fail_on_server_exit = False
+
     # The cluster's IO totals when the current test started, if mark_test_start() took them.
     io_baseline: dict[str, int] | None = None
 
